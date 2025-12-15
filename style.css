@@ -1,0 +1,668 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .user-details {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .user-details strong {
+            color: #4a5568;
+        }
+
+        .logout-btn {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c53030;
+        }
+
+        .workflow-container {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .initial-button {
+            width: 100%;
+            background: linear-gradient(135deg, #3182ce, #2b6cb0);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .initial-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(49, 130, 206, 0.3);
+        }
+
+        .workflow-selection {
+            display: none;
+            margin-top: 24px;
+        }
+
+        .workflow-count {
+            color: #2b6cb0;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+
+        .error-message {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .no-workflows {
+            text-align: center;
+            color: #718096;
+            font-size: 16px;
+            padding: 40px;
+            background: #f7fafc;
+            border-radius: 8px;
+            margin-top: 24px;
+        }
+
+        .slide-down {
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            text-align: center;
+            color: #718096;
+            font-size: 16px;
+            padding: 20px;
+        }
+
+        .workflow-form {
+            display: none;
+            margin-top: 24px;
+        }
+
+        .workflow-form h2 {
+            color: #2d3748;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .form-label.required::after {
+            content: " *";
+            color: #e53e3e;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #38a169, #2f855a);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(56, 161, 105, 0.3);
+        }
+
+        .btn-draft {
+            background: linear-gradient(135deg, #3182ce, #2b6cb0);
+            color: white;
+        }
+
+        .btn-draft:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(49, 130, 206, 0.3);
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #718096, #4a5568);
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(113, 128, 150, 0.3);
+        }
+
+        /* NEW STYLES FOR WORKFLOW SECTIONS */
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h3 {
+            color: #2d3748;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .workflow-item {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-item:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .workflow-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .workflow-title {
+            color: #2d3748;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .workflow-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .workflow-info {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .workflow-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-progress {
+            background: #bee3f8;
+            color: #2b6cb0;
+        }
+
+        .status-pending {
+            background: #faf089;
+            color: #744210;
+        }
+
+        .no-workflows {
+            text-align: center;
+            color: #718096;
+            font-size: 16px;
+            font-style: italic;
+            padding: 24px;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .user-info {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .workflow-container,
+            .section {
+                padding: 24px;
+            }
+
+            .workflow-details {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .workflow-status {
+                align-self: flex-end;
+            }
+        }
+
+        /* Mobile responsive styles */
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            
+            .container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+                margin-bottom: 12px;
+            }
+            
+            .user-details {
+                font-size: 12px;
+                line-height: 1.4;
+            }
+            
+            .logout-btn {
+                padding: 10px 16px;
+                font-size: 14px;
+                width: 100%;
+                margin-top: 8px;
+            }
+            
+            .workflow-container,
+            .section {
+                padding: 16px;
+                border-radius: 12px;
+            }
+            
+            .initial-button {
+                font-size: 16px;
+                padding: 18px 24px;
+                min-height: 56px;
+            }
+            
+            .workflow-form h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .form-group {
+                margin-bottom: 20px;
+            }
+            
+            .form-label {
+                font-size: 14px;
+                margin-bottom: 6px;
+            }
+            
+            .form-control,
+            .form-group select {
+                font-size: 16px;
+                padding: 14px 16px;
+                min-height: 48px;
+            }
+            
+            .btn-row {
+                flex-direction: row;
+                gap: 8px;
+                margin-top: 24px;
+            }
+            
+            .btn {
+                flex: 1;
+                padding: 14px 8px;
+                font-size: 14px;
+                min-height: 48px;
+            }
+            
+            .workflow-count {
+                font-size: 12px;
+                margin-bottom: 12px;
+            }
+            
+            .error-message,
+            .success-message {
+                font-size: 13px;
+                padding: 10px;
+                margin-bottom: 16px;
+            }
+            
+            .no-workflows {
+                padding: 24px 16px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .header {
+                padding: 12px;
+            }
+            
+            .workflow-container,
+            .section {
+                padding: 12px;
+            }
+            
+            .header h1 {
+                font-size: 18px;
+            }
+            
+            .btn {
+                padding: 12px 6px;
+                font-size: 13px;
+            }
+            
+            .form-control,
+            .form-group select {
+                padding: 12px 14px;
+            }
+        }
+
+        @media (max-width: 768px) and (orientation: landscape) {
+            .workflow-container,
+            .section {
+                padding: 16px;
+            }
+            
+            .header {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+            
+            .workflow-form h2 {
+                font-size: 18px;
+                margin-bottom: 16px;
+            }
+            
+            .form-group {
+                margin-bottom: 16px;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .btn:hover,
+            .initial-button:hover,
+            .logout-btn:hover,
+            .workflow-item:hover {
+                transform: none;
+            }
+            
+            .btn:active,
+            .initial-button:active,
+            .logout-btn:active {
+                transform: translateY(1px);
+                opacity: 0.9;
+            }
+        }
+
+        @media (max-width: 480px) {
+            input[type="text"],
+            input[type="email"],
+            input[type="password"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+            
+            select {
+                appearance: none;
+                background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'><path fill='%23666' d='M2 0L0 2h4zm0 5L0 3h4z'/></svg>");
+                background-repeat: no-repeat;
+                background-position: right 12px center;
+                background-size: 12px;
+                padding-right: 40px;
+            }
+        }
+
+    
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 15px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .step-completed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .step-current {
+            background: #007bff;
+            color: white;
+        }
+        
+        .step-pending {
+            background: #e9ecef;
+            color: #6c757d;
+        }
+        
+        .step-label {
+            font-size: 12px;
+            text-align: center;
+            max-width: 80px;
+        }
+        
+        .step-connector {
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            width: 30px;
+            height: 2px;
+            background: #dee2e6;
+        }
+        
+        .step-connector.completed {
+            background: #28a745;
+        }
+        
+        .workflow-progress {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #2196f3;
+            transition: width 0.3s ease;
+        }
+    
+   
